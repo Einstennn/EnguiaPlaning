@@ -28,7 +28,6 @@ No Windows, pode-se alternativamente executar `instalar_dependencias.bat` e, em 
 | `smoke_gui.py` | Teste local de integração da interface. |
 | `requirements.txt` | Dependências da aplicação. |
 | `requirements-tools.txt` | Dependências opcionais das rotinas de pesquisa. |
-| `tools/` | Scripts auxiliares de reprodução dos gráficos e análises do TCC. |
 | `.gitignore` | Exclusão de caches, ambientes e resultados gerados. |
 
 A versão de distribuição é **1.0.0**. Os campos `version=2.0` (núcleo) e `interface_version=2.1-desktop` são identificadores históricos do formato do memorial, preservados por compatibilidade. A exportação pela interface inclui `software_version=1.0.0`.
@@ -145,8 +144,5 @@ A análise de sensibilidade gera 25 condições distintas, com massa, LCG, diâm
 - BIRK, L. Fundamentals of Ship Hydrodynamics: Fluid Mechanics, Ship Resistance and Propulsion. Wiley, 2019.
 - BAGGIO, A. T. Procedimento para seleção otimizada de um propulsor da série Gawn-Burrill: estudo de caso Babitonga. TCC (Engenharia Naval), UFSC, 2024.
 
-A planilha `01_SAVITSKY METHOD AND PROPELLER - v2.xlsm` foi utilizada no desenvolvimento; não é necessária para executar o programa e não é distribuída neste pacote.
 
 ## Citação e direitos
-
-Ao utilizar a ferramenta em trabalho acadêmico, cite o EnguiaPlaning v1.0.0, o TCC correspondente e as referências dos modelos empregados. A licença de distribuição ainda deve ser definida pelo titular dos direitos. A publicação em repositório público, por si só, não constitui uma licença de reutilização.
