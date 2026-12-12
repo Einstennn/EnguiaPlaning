@@ -89,7 +89,6 @@ NONNEGATIVE_FIELDS={'frontal_area','draft','vcg','lcg','roughness','cd_air','low
 
 
 def normalize_modules(modules=None):
-    # Ausência de configuração mantém a análise integrada da v0.1.
     if modules is None: return dict.fromkeys(MODULES,True)
     if not isinstance(modules,dict) or set(modules)!=set(MODULES) or any(type(v) is not bool for v in modules.values()):
         raise ValueError('Informe a configuração booleana de todos os módulos.')
@@ -202,7 +201,7 @@ def interaction(p,s,r):
 
 
 def propeller(p,i,motor=True):
-    domain={3:(.35,.8,2.1475),4:(.4,1,2.057),5:(.45,1.05,2.057),6:(.5,.8,2.057),7:(.55,.85,2.057)}
+    domain={3:(.35,.8,2.1475),4:(.4,1,2.057),5:(.45,1.05,2.057),6:(.5,.8,2.057)}
     Z=p.blades; A=p.ear; P=i['PD']; D=i['D']; Va=i['Va']; aT=i['aT']
     if Z not in domain or not domain[Z][0]<=A<=domain[Z][1] or not .6<=P<=1.4:
         return dict(valid=False,status='Fora do domínio geométrico Wageningen B',curves=[],checks=[])

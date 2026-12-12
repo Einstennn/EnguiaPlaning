@@ -1,3 +1,5 @@
+[![Download para Windows](https://img.shields.io/badge/Download-Windows-blue?style=for-the-badge&logo=windows)](https://github.com/Einstennn/EnguiaPlaning/releases/latest)
+
 # EnguiaPlaning v1.0.0
 
 Ferramenta computacional acadêmica em Python para auxílio ao projeto propulsivo preliminar de embarcações de planeio de pequeno porte equipadas com motores de popa. Desenvolvida no contexto de Trabalho de Conclusão de Curso em Engenharia Naval (UFPA).
@@ -28,6 +30,7 @@ No Windows, pode-se alternativamente executar `instalar_dependencias.bat` e, em 
 | `smoke_gui.py` | Teste local de integração da interface. |
 | `requirements.txt` | Dependências da aplicação. |
 | `requirements-tools.txt` | Dependências opcionais das rotinas de pesquisa. |
+| `tools/` | Scripts auxiliares de reprodução dos gráficos e análises do TCC. |
 | `.gitignore` | Exclusão de caches, ambientes e resultados gerados. |
 
 A versão de distribuição é **1.0.0**. Os campos `version=2.0` (núcleo) e `interface_version=2.1-desktop` são identificadores históricos do formato do memorial, preservados por compatibilidade. A exportação pela interface inclui `software_version=1.0.0`.
@@ -144,5 +147,35 @@ A análise de sensibilidade gera 25 condições distintas, com massa, LCG, diâm
 - BIRK, L. Fundamentals of Ship Hydrodynamics: Fluid Mechanics, Ship Resistance and Propulsion. Wiley, 2019.
 - BAGGIO, A. T. Procedimento para seleção otimizada de um propulsor da série Gawn-Burrill: estudo de caso Babitonga. TCC (Engenharia Naval), UFSC, 2024.
 
+A planilha `01_SAVITSKY METHOD AND PROPELLER - v2.xlsm` foi utilizada no desenvolvimento; não é necessária para executar o programa e não é distribuída neste pacote.
 
 ## Citação e direitos
+
+Ao utilizar a ferramenta em trabalho acadêmico, cite o EnguiaPlaning v1.0.0, o TCC correspondente e as referências dos modelos empregados. A licença de distribuição ainda deve ser definida pelo titular dos direitos. A publicação em repositório público, por si só, não constitui uma licença de reutilização.
+
+## Download — Versão executável para Windows
+
+O EnguiaPlaning está disponível em formato executável
+na seção Releases deste repositório.
+
+Para utilizar o programa:
+
+1. Baixe o arquivo EnguiaPlaning-Windows.zip.
+2. Extraia todo o conteúdo para uma pasta.
+3. Execute o arquivo EnguiaPlaning.exe.
+
+Não é necessária a instalação prévia do Python.
+
+## Geração do executável
+
+O executável é gerado mediante o empacotamento do código
+Python, das dependências e dos recursos auxiliares,
+utilizando o PyInstaller.
+
+Para gerar uma nova versão no Windows, execute:
+
+gerar_executavel.bat
+
+Os arquivos serão disponibilizados no diretório:
+
+dist/EnguiaPlaning/
