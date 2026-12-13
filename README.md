@@ -137,55 +137,12 @@ python smoke_gui.py
 | 4 | 0,40–1,00 |
 | 5 | 0,45–1,05 |
 | 6 | 0,50–0,80 |
-| 7 | 0,55–0,85 |
 
 - Correções de Reynolds da série B aplicadas acima de 2 × 10⁶ e até 2 × 10⁹. Não há otimização automática de propulsores. As séries AEW/KCA e Newton-Rader, discutidas no TCC, não estão implementadas.
 - O critério de Burrill utiliza a curva de 5% no dorso, com domínio de número de cavitação de 0,20 a 1,40. Não corrige diretamente os coeficientes de empuxo e torque por perdas decorrentes de cavitação. A imersão geométrica não garante ausência de ventilação. A área expandida mínima refere-se ao ponto de operação analisado; sua alteração exige novo cálculo.
 - A comparação motor–propulsor considera um motor por hélice e potência mecânica nominal por motor. O atendimento isolado aos limites de rotação, potência e torque não assegura a disponibilidade simultânea dessas grandezas na rotação requerida. Não há estimativa de consumo elétrico, dimensionamento de baterias ou autonomia.
 
 **A ferramenta destina-se às etapas preliminares do projeto propulsivo.** A verificação computacional não equivale à validação experimental integrada, e os resultados não substituem ensaios, análises de maior fidelidade ou procedimentos de certificação naval.
-
-## Reprodução dos procedimentos de cálculo
-
-<details>
-<summary>Exemplo de Savitsky (1964) e rastreabilidade da planilha</summary>
-
-### Reproduzir Savitsky (1964), Tabela 1
-
-Selecione **Savitsky (1964)**; deixe LOA, LWL e calado em branco. Informe os valores abaixo. A interface aceita ponto ou vírgula como separador decimal (não utilize separador de milhares).
-
-| Entrada | Valor |
-|---|---:|
-| Boca (m) | 4.2672 |
-| LCG (m) | 8.8392 |
-| VCG (m) | 0.6096 |
-| Deadrise (°) | 10 |
-| Braço f (m) | 0.1524 |
-| Ângulo do eixo (°) | 4 |
-| Velocidade (kn) | 39.99269114 |
-| Massa (kg) | 27193.60827 |
-| ρ água (kg/m³) | 999.835 |
-| ν água (m²/s) | 9.290304e-7 |
-| g (m/s²) | 9.81456 |
-| Rugosidade ΔCf | 0.0004 |
-
-A viscosidade foi inferida do exemplo original. Resultado esperado da implementação com as entradas acima: trim 2.263°, resistência 39.406 kN e potência efetiva 810.75 kW, com linha ITTC-1957 (não Schoenherr). Não há modo específico para o caso em que todas as forças passam pelo centro de gravidade; a reprodução dessa condição requer a configuração dos braços de momento de acordo com a formulação.
-
-A planilha `01_SAVITSKY METHOD AND PROPELLER - v2.xlsm` serviu de base ao desenvolvimento e não é necessária para executar a ferramenta. A correspondência abaixo foi registrada na documentação do projeto.
-
-### Rastreabilidade dos modelos em relação à planilha
-
-| Função | Aba fonte |
-|---|---|
-| Inputs | 01_Dados de Entrada; coeficientes adicionais das abas 02, 05, 06 e 08 |
-| savitsky | 02_Método de Savitsky (1964), especialmente I4:I7, G13:G26, B32:M32 |
-| porpoising | 03_Estabilidade dinâmica, B11:H25 |
-| resistances | 04_Resistência de Whisker Spray I4:I13; 05_Resistência aerodinâmica I4:I8; 06_Resistência de apêndicie G3:G16; 07_Resistência Total |
-| interaction | 08_Interação Casco-Propulsor, G4:G23 |
-| propeller | TAB.01 e TAB.03, ponto de operação, curva de carga e correção de Reynolds |
-| cavitation | 09_Análise de Cavitação, G4:G36 |
-
-</details>
 
 ## Referências de base
 
@@ -205,4 +162,4 @@ Sugestão de referência ao software (ajuste a versão de acordo com a tag efeti
 
 > ROCHA, Antonio Alberth dos Santos da. **EnguiaPlaning**. Versão 1.0.0. Belém, 2026. Software. Disponível em: https://github.com/Einstennn/EnguiaPlaning.
 
-Em trabalhos acadêmicos, cite também o TCC correspondente e as publicações dos modelos matemáticos utilizados. A disponibilização pública do código-fonte não implica, por si só, autorização irrestrita de reutilização; observe os termos da licença, caso definida pelo titular dos direitos.
+Em trabalhos acadêmicos, cite também o TCC correspondente e as publicações dos modelos matemáticos utilizados. A disponibilização pública do código-fonte não implica, por si só, autorização irrestrita de reutilização.
