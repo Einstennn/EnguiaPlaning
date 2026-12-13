@@ -1,47 +1,52 @@
+# EnguiaPlaning
+
 [![Download para Windows](https://img.shields.io/badge/Download-Windows-blue?style=for-the-badge&logo=windows)](https://github.com/Einstennn/EnguiaPlaning/releases/latest)
 
-# EnguiaPlaning v1.0.0
+Ferramenta computacional para análise da resistência ao avanço e do desempenho propulsivo de embarcações de planeio de pequeno porte equipadas com motores de popa. Desenvolvida em Python no âmbito do Trabalho de Conclusão de Curso em Engenharia Naval da Universidade Federal do Pará (UFPA), a partir de demandas de projeto do Projeto Enguia.
 
-Ferramenta computacional acadêmica em Python para auxílio ao projeto propulsivo preliminar de embarcações de planeio de pequeno porte equipadas com motores de popa. Desenvolvida no contexto de Trabalho de Conclusão de Curso em Engenharia Naval (UFPA).
+**Autor:** Antonio Alberth dos Santos da Rocha  
+**Orientador:** Prof. Dr. Pedro Igor Dias Lameira  
+**Coorientador:** Prof. M.Sc. Emannuel Sant’thiago Pereira Loureiro  
+**Ano:** 2026
 
-A aplicação integra o método de Savitsky (1964), resistências complementares, estabilidade dinâmica longitudinal, desempenho de propulsores da série B de Wageningen, critério de cavitação de Burrill e comparação dos limites nominais do motor e da transmissão. A interface desktop utiliza CustomTkinter e Tkinter; os cálculos são locais.
+## Download e execução no Windows
 
-## Instalação e execução
+Acesse a seção [Releases](https://github.com/Einstennn/EnguiaPlaning/releases/latest) para obter o pacote executável para Windows.
 
-Requer Python 3.10 ou superior com Tcl/Tk. Recomenda-se um ambiente virtual (`python -m venv .venv`). No Windows, a instalação padrão do Python inclui Tcl/Tk; em Linux, pode ser necessário instalar o pacote `python3-tk` do sistema.
+1. Baixe o arquivo ZIP do programa na seção **Assets** da publicação (não o arquivo automático `Source code`).
+2. Extraia todo o conteúdo do ZIP para uma pasta local.
+3. Abra `EnguiaPlaning.exe`.
 
-```bash
-python -m pip install -r requirements.txt
-python app.py
-```
+O pacote gerado com PyInstaller no modo `--onedir` inclui o executável e suas dependências. Mantenha a pasta `_internal` junto ao arquivo `.exe`. Não é necessário instalar o Python para utilizar esse pacote.
 
-No Windows, pode-se alternativamente executar `instalar_dependencias.bat` e, em seguida, `iniciar_windows.bat`. A instalação das dependências requer acesso ao índice de pacotes; depois disso, a aplicação funciona localmente sem internet.
+## Funcionalidades
 
-## Organização do repositório
-
-| Arquivo ou pasta | Finalidade |
-|---|---|
-| `model.py` | Núcleo matemático, resolução numérica e diagnósticos. |
-| `coefficients.json` | Coeficientes e expoentes da série B de Wageningen. |
-| `app.py` | Interface gráfica e exportação de resultados. |
-| `ui_data.py` | Campos de entrada, conversões e apresentação dos resultados. |
-| `assets/logo.png` | Recurso visual utilizado pela interface. |
-| `test_model.py`, `test_ui_data.py` | Testes automatizados do núcleo e da camada de apresentação. |
-| `smoke_gui.py` | Teste local de integração da interface. |
-| `requirements.txt` | Dependências da aplicação. |
-| `requirements-tools.txt` | Dependências opcionais das rotinas de pesquisa. |
-| `tools/` | Scripts auxiliares de reprodução dos gráficos e análises do TCC. |
-| `.gitignore` | Exclusão de caches, ambientes e resultados gerados. |
-
-A versão de distribuição é **1.0.0**. Os campos `version=2.0` (núcleo) e `interface_version=2.1-desktop` são identificadores históricos do formato do memorial, preservados por compatibilidade. A exportação pela interface inclui `software_version=1.0.0`.
+- Estimativa da resistência ao avanço pelo método de Savitsky (1964), incluindo trim de equilíbrio e superfície molhada.
+- Resistências complementares: *whisker spray*, resistência aerodinâmica e resistência da unidade inferior dos motores de popa.
+- Avaliação da estabilidade dinâmica longitudinal (*porpoising*).
+- Interação casco–propulsor e determinação do ponto de operação do hélice pela série B de Wageningen.
+- Avaliação preliminar da cavitação pelo critério de Burrill (limite de 5% no dorso das pás).
+- Compatibilização com os limites nominais do motor e da transmissão mecânica.
+- Gráficos, verificações de projeto e exportação do memorial de cálculo em JSON.
 
 ## Utilização
 
-Selecione o tipo de análise (Savitsky, resistência total, integrada ou personalizada), preencha os parâmetros e execute o cálculo. Os módulos de motor e cavitação dependem do propulsor. A varredura opcional compreende 21 pontos de 75% a 125% da velocidade de projeto; não constitui previsão de velocidade máxima. Os resultados podem ser exportados em JSON. Entradas modificadas invalidam o cálculo anterior. LOA, LWL e calado são opcionais; a ausência de LWL impede a verificação do limite geométrico.
+A interface permite selecionar quatro configurações de análise:
+
+| Configuração | Escopo |
+|---|---|
+| Savitsky (1964) | Método original e estabilidade dinâmica longitudinal. |
+| Resistência total | Savitsky, estabilidade e resistências complementares. |
+| Análise integrada | Todos os módulos de cálculo. |
+| Personalizada | Seleção dos módulos conforme os dados de projeto. |
+
+Preencha os parâmetros nos campos de entrada, observando as unidades indicadas, e clique em **Calcular análise**. Os campos aceitam ponto ou vírgula como separador decimal, sem separador de milhares. Os módulos de motor e cavitação dependem da análise do propulsor. LOA, LWL e calado são opcionais; sem LWL, o limite geométrico do comprimento molhado não é verificado.
+
+Os resultados são apresentados nas abas **Visão geral**, **Hidrodinâmica**, **Propulsor**, **Cavitação** e **Memorial**. A varredura opcional calcula resistência, potência efetiva e trim em 21 velocidades, de 75% a 125% da velocidade de projeto, sem constituir previsão de velocidade máxima. Alterar os dados de entrada invalida o resultado anterior. Use **Exportar JSON** para salvar o memorial.
 
 ## Condição de referência do TCC
 
-Os valores iniciais de `Inputs()` correspondem à condição de estudo do Projeto Enguia (22 nós). Com todos os módulos ativos, esperam-se os resultados seguintes, arredondados.
+Os valores iniciais (`Inputs()`) correspondem à embarcação do Projeto Enguia, à velocidade de 22 nós e com todos os módulos ativos. Os seguintes resultados foram reproduzidos pelo núcleo matemático:
 
 | Grandeza | Valor |
 |---|---:|
@@ -51,16 +56,101 @@ Os valores iniciais de `Inputs()` correspondem à condição de estudo do Projet
 | Potência efetiva | 30,15 kW |
 | Eficiência em águas abertas | 71,39% |
 | Rotação do propulsor | 2.158,59 rpm |
-| Potência entregue | 42,24 kW |
+| Reynolds do propulsor em 0,75R | 4,763 × 10⁶ |
+| Potência entregue ao propulsor | 42,24 kW |
 | Rotação requerida do motor | 6.476 rpm |
 | Torque requerido do motor | 64,21 N·m |
-| Potência requerida do motor | 43,54 kW |
+| Potência mecânica requerida do motor | 43,54 kW |
 | Número de cavitação | 0,23138 |
 | Coeficiente de carregamento | 0,10266 |
+| Limite de carregamento (Burrill, 5%) | 0,10581 |
 
-Para motores de popa, os valores adotados de w = 0,03, t = 0 e ηR = 0,97 são coerentes com os valores típicos de Blount e Bartee (1997, Tabela 1); não são coeficientes medidos para esta embarcação.
+O diagnóstico é de atendimento preliminar aos critérios ativos. Os valores de esteira (w = 0,03), dedução de empuxo (t = 0) e eficiência rotativa relativa (ηR = 0,97) são hipóteses de análise baseadas em valores típicos de Blount e Bartee (1997, Tabela 1), não medições específicas da embarcação. As correções de Reynolds da série B são aplicadas na condição nominal.
 
-## Reproduzir Savitsky (1964), Tabela 1
+## Execução pelo código-fonte
+
+Requer Python 3.10 ou superior com Tcl/Tk. A interface utiliza CustomTkinter, Pillow e Matplotlib. No Linux, pode ser necessário instalar o pacote de sistema `python3-tk`.
+
+Na raiz do repositório, instale as dependências e execute:
+
+```bash
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Recomenda-se um ambiente virtual para desenvolvimento. No Windows, também é possível utilizar `instalar_dependencias.bat` e `iniciar_windows.bat`. Após a instalação, os cálculos são executados localmente, sem conexão à internet.
+
+### Geração do executável (Windows)
+
+Com as dependências instaladas, execute no terminal:
+
+```powershell
+python -m pip install "pyinstaller>=6,<7"
+python -m PyInstaller --noconfirm --clean --onedir --windowed --name EnguiaPlaning --collect-data customtkinter --add-data "coefficients.json:." --add-data "assets:assets" app.py
+```
+
+Caso o script `gerar_executavel.bat` esteja disponível no repositório, ele pode ser utilizado para automatizar o empacotamento. Para incorporar um ícone personalizado, acrescente `--icon "assets/logo_light.ico"` ao comando, desde que o arquivo exista.
+
+O programa será gerado em `dist/EnguiaPlaning/`. Para distribuir, compacte a pasta completa e publique o ZIP como um arquivo da Release correspondente ao código-fonte utilizado na compilação.
+
+## Organização do repositório
+
+| Arquivo ou pasta | Finalidade |
+|---|---|
+| `app.py` | Interface gráfica, gráficos e exportação do memorial. |
+| `model.py` | Modelos matemáticos, resolução numérica e diagnósticos. |
+| `ui_data.py` | Campos de entrada, conversões e apresentação dos resultados. |
+| `coefficients.json` | Coeficientes e expoentes da série B de Wageningen. |
+| `assets/` | Recursos visuais da interface e, quando disponível, ícone do executável. |
+| `requirements.txt` | Dependências da aplicação. |
+| `instalar_dependencias.bat` | Instalação das dependências no Windows. |
+| `iniciar_windows.bat` | Inicialização do programa pelo código-fonte no Windows. |
+| `test_model.py`, `test_ui_data.py` | Testes automatizados. |
+| `smoke_gui.py` | Teste local de integração da interface. |
+| `.gitignore` | Exclusão de caches, ambientes e arquivos gerados. |
+
+## Verificação computacional
+
+```bash
+python -m unittest -v
+```
+
+Na revisão do código-fonte de referência, os 25 testes automatizados foram aprovados em Python 3.13.5, incluindo a condição nominal do TCC, o exemplo de Savitsky, as 80 configurações válidas dos módulos, o tratamento de entradas e as verificações de limites. Esses testes são de verificação e regressão, não de validação experimental independente.
+
+Para testar a interface em uma sessão gráfica com as dependências instaladas:
+
+```bash
+python smoke_gui.py
+```
+
+## Hipóteses e limites de aplicação
+
+- O equilíbrio de trim é resolvido pela formulação simplificada de Savitsky (1964) antes de adicionar as resistências complementares; seus momentos não são realimentados no equilíbrio. Adota-se a linha de correlação ITTC-1957 para o atrito.
+- A solução numérica utiliza varredura e bisseção, com trim entre 2° e 15° e J entre 0,01 e 1,50 (passo de 0,01). O programa exige uma única raiz detectada; raízes sem mudança de sinal podem não ser identificadas.
+- Limites de verificação do casco implementados: 0,5 ≤ λ ≤ 4, 0,6 ≤ Cv ≤ 13, deadrise de entrada entre 0° e 30° e comprimentos molhados geometricamente consistentes. A regressão de *porpoising* tem domínio próprio: 0,13 ≤ √(CLβ/2) ≤ 0,30 e 0° ≤ β ≤ 20°.
+- Para β = 0°, o cálculo de *whisker spray* retorna zero e sinaliza condição fora do domínio da formulação. O vento positivo é de proa (em nós); o calado estático não é utilizado diretamente nas equações.
+- Série B de Wageningen: hélices convencionais totalmente submersos, de passo fixo; 0,60 ≤ P/D ≤ 1,40. A faixa de área expandida depende do número de pás:
+
+| Número de pás | AE/A0 |
+|---:|---:|
+| 3 | 0,35–0,80 |
+| 4 | 0,40–1,00 |
+| 5 | 0,45–1,05 |
+| 6 | 0,50–0,80 |
+| 7 | 0,55–0,85 |
+
+- Correções de Reynolds da série B aplicadas acima de 2 × 10⁶ e até 2 × 10⁹. Não há otimização automática de propulsores. As séries AEW/KCA e Newton-Rader, discutidas no TCC, não estão implementadas.
+- O critério de Burrill utiliza a curva de 5% no dorso, com domínio de número de cavitação de 0,20 a 1,40. Não corrige diretamente os coeficientes de empuxo e torque por perdas decorrentes de cavitação. A imersão geométrica não garante ausência de ventilação. A área expandida mínima refere-se ao ponto de operação analisado; sua alteração exige novo cálculo.
+- A comparação motor–propulsor considera um motor por hélice e potência mecânica nominal por motor. O atendimento isolado aos limites de rotação, potência e torque não assegura a disponibilidade simultânea dessas grandezas na rotação requerida. Não há estimativa de consumo elétrico, dimensionamento de baterias ou autonomia.
+
+**A ferramenta destina-se às etapas preliminares do projeto propulsivo.** A verificação computacional não equivale à validação experimental integrada, e os resultados não substituem ensaios, análises de maior fidelidade ou procedimentos de certificação naval.
+
+## Reprodução dos procedimentos de cálculo
+
+<details>
+<summary>Exemplo de Savitsky (1964) e rastreabilidade da planilha</summary>
+
+### Reproduzir Savitsky (1964), Tabela 1
 
 Selecione **Savitsky (1964)**; deixe LOA, LWL e calado em branco. Informe os valores abaixo. A interface aceita ponto ou vírgula como separador decimal (não utilize separador de milhares).
 
@@ -79,40 +169,11 @@ Selecione **Savitsky (1964)**; deixe LOA, LWL e calado em branco. Informe os val
 | g (m/s²) | 9.81456 |
 | Rugosidade ΔCf | 0.0004 |
 
-A viscosidade foi inferida do exemplo original. Resultado de referência: trim 2.263°, resistência 39.406 kN e potência efetiva 810.75 kW, com linha ITTC-1957 (não Schoenherr). O Caso 2 exige impor braços de momento nulos; não há modo próprio nesta versão.
+A viscosidade foi inferida do exemplo original. Resultado esperado da implementação com as entradas acima: trim 2.263°, resistência 39.406 kN e potência efetiva 810.75 kW, com linha ITTC-1957 (não Schoenherr). Não há modo específico para o caso em que todas as forças passam pelo centro de gravidade; a reprodução dessa condição requer a configuração dos braços de momento de acordo com a formulação.
 
-## Verificação computacional
+A planilha `01_SAVITSKY METHOD AND PROPELLER - v2.xlsm` serviu de base ao desenvolvimento e não é necessária para executar a ferramenta. A correspondência abaixo foi registrada na documentação do projeto.
 
-```bash
-python -m unittest -v
-```
-
-Na revisão desta distribuição, os 25 testes automatizados passaram em Python 3.13, incluindo as 80 combinações válidas de módulos, reprodução do caso nominal do TCC, exemplo de Savitsky, tratamento de entradas e verificações dos limites. Os testes do caso nominal usam os valores arredondados do estudo de caso; são testes de regressão, não uma validação independente da física do modelo.
-
-O teste gráfico exige CustomTkinter e uma sessão gráfica:
-
-```bash
-python smoke_gui.py
-```
-
-A execução gráfica completa não foi verificada no ambiente da revisão porque a dependência CustomTkinter não pôde ser instalada. Execute esse teste localmente antes de publicar a versão.
-
-## Reprodução das análises complementares
-
-Execute os comandos na raiz do repositório. A análise de sensibilidade numérica usa somente a biblioteca padrão e o núcleo original; as opções gráficas e sobreposições exigem dependências adicionais:
-
-```bash
-python -m pip install -r requirements-tools.txt
-python -m tools.sensibilidade --grafico
-python -m tools.gerar_graficos --defaults
-python -m tools.gerar_graficos --json caminho/do/memorial.json
-python -m tools.verificar_wageningen caminho/diagrama_birk.png
-python -m tools.sobrepor_porpoising "caminho/Savitsky1964.pdf"
-```
-
-A análise de sensibilidade gera 25 condições distintas, com massa, LCG, diâmetro (P/D constante), razão de área expandida, relação de transmissão e eficiência rotativa relativa (0,97–1,01). Gera também os valores críticos por bisseção. A execução de revisão resultou em 14 condições com todos os critérios computacionais atendidos. Os resultados são exportados em `resultados/` (ignorado pelo Git). Os gráficos de comparação dependem dos recortes originais de Birk (2019) e Savitsky (1964), fornecidos pelo usuário; as imagens e o PDF de terceiros não são distribuídos. A rotina de porpoising usa coordenadas específicas do PDF digitalizado de referência e exige a mesma paginação/diagrama.
-
-## Rastreabilidade
+### Rastreabilidade dos modelos em relação à planilha
 
 | Função | Aba fonte |
 |---|---|
@@ -120,26 +181,15 @@ A análise de sensibilidade gera 25 condições distintas, com massa, LCG, diâm
 | savitsky | 02_Método de Savitsky (1964), especialmente I4:I7, G13:G26, B32:M32 |
 | porpoising | 03_Estabilidade dinâmica, B11:H25 |
 | resistances | 04_Resistência de Whisker Spray I4:I13; 05_Resistência aerodinâmica I4:I8; 06_Resistência de apêndicie G3:G16; 07_Resistência Total |
-| interaction | 08_Interação Casco-Propulsor, G4:G23 (não a aba antiga 06_Hull-Propeller Interaction) |
+| interaction | 08_Interação Casco-Propulsor, G4:G23 |
 | propeller | TAB.01 e TAB.03, ponto de operação, curva de carga e correção de Reynolds |
 | cavitation | 09_Análise de Cavitação, G4:G36 |
 
-## Hipóteses e limites de aplicação
-
-- Equilíbrio do casco de Savitsky (1964) resolvido antes da adição das resistências de spray, ar e rabeta; os momentos adicionais não são realimentados no equilíbrio de trim.
-- Bisseção após varredura de trim entre 2° e 15° e de J entre 0,01 e 1,50, com passo de 0,01. O programa exige uma única raiz detectada; raízes sem mudança de sinal podem não ser identificadas.
-- Linha de correlação ITTC-1957. O modelo hidrodinâmico adota 0,5 ≤ λ ≤ 4, 0,6 ≤ Cv ≤ 13 e demais verificações geométricas implementadas. Resultados extrapolados não constituem previsões validadas.
-- O critério de porpoising usa regressões de curvas de referência; não substitui uma avaliação completa da estabilidade dinâmica. Os domínios das regressões são verificados. Para β = 0, o cálculo de whisker spray retorna zero, mas sinaliza condição fora do domínio dessa formulação.
-- Vento positivo é de proa. O calado estático é registrado, mas não utilizado diretamente nas equações. As propriedades dos fluidos e a pressão de vapor são fornecidas pelo usuário.
-- Série B de Wageningen, propulsor convencional de passo fixo; correções de Reynolds aplicadas acima de 2 × 10⁶ e até 2 × 10⁹. As regressões e aproximações são reproduzidas conforme o modelo implementado no TCC. Não inclui otimização automática.
-- O critério de Burrill não corrige KT/KQ por perdas de cavitação. A imersão geométrica não comprova ausência de ventilação. A área expandida mínima estimada vale para o ponto de operação calculado; alterar a área exige novo cálculo.
-- A comparação motor–propulsor supõe um motor por hélice e potência mecânica por motor (1 hp = 745,699872 W). Os limites individuais não garantem torque e potência simultâneos na rotação requerida. Não estima consumo elétrico, baterias ou autonomia.
-
-**Verificação computacional não equivale a validação experimental.** A ferramenta destina-se ao projeto preliminar e não substitui ensaios, análises de maior fidelidade ou procedimentos de certificação naval.
+</details>
 
 ## Referências de base
 
-- SAVITSKY, D. Hydrodynamic Design of Planing Hulls. Marine Technology, v. 1, n. 1, p. 71–95, 1964.
+- SAVITSKY, D. Hydrodynamic Design of Planing Hulls. Marine Technology, v. 1, p. 71–95, 1964.
 - SAVITSKY, D.; DELORME, M. F.; DATLA, R. Inclusion of Whisker Spray Drag in Performance Prediction Method for High-Speed Planing Hulls. Marine Technology, v. 44, n. 1, p. 35–56, 2007.
 - OOSTERVELD, M. W. C.; VAN OOSSANEN, P. Further computer-analyzed data of the Wageningen B-screw series. International Shipbuilding Progress, v. 22, n. 251, p. 251–262, 1975.
 - BLOUNT, D. L.; BARTEE, R. J. Design of Propulsion Systems for High-Speed Craft. Marine Technology and SNAME News, v. 34, n. 4, p. 276–292, 1997. DOI: 10.5957/mt1.1997.34.4.276.
@@ -147,35 +197,12 @@ A análise de sensibilidade gera 25 condições distintas, com massa, LCG, diâm
 - BIRK, L. Fundamentals of Ship Hydrodynamics: Fluid Mechanics, Ship Resistance and Propulsion. Wiley, 2019.
 - BAGGIO, A. T. Procedimento para seleção otimizada de um propulsor da série Gawn-Burrill: estudo de caso Babitonga. TCC (Engenharia Naval), UFSC, 2024.
 
-A planilha `01_SAVITSKY METHOD AND PROPELLER - v2.xlsm` foi utilizada no desenvolvimento; não é necessária para executar o programa e não é distribuída neste pacote.
+- CARLTON, J. S. Marine Propellers and Propulsion. 4. ed. Butterworth-Heinemann, 2019.
 
-## Citação e direitos
+## Citação acadêmica e direitos
 
-Ao utilizar a ferramenta em trabalho acadêmico, cite o EnguiaPlaning v1.0.0, o TCC correspondente e as referências dos modelos empregados. A licença de distribuição ainda deve ser definida pelo titular dos direitos. A publicação em repositório público, por si só, não constitui uma licença de reutilização.
+Sugestão de referência ao software (ajuste a versão de acordo com a tag efetivamente publicada e informe a data de acesso):
 
-## Download — Versão executável para Windows
+> ROCHA, Antonio Alberth dos Santos da. **EnguiaPlaning**. Versão 1.0.0. Belém, 2026. Software. Disponível em: https://github.com/Einstennn/EnguiaPlaning.
 
-O EnguiaPlaning está disponível em formato executável
-na seção Releases deste repositório.
-
-Para utilizar o programa:
-
-1. Baixe o arquivo EnguiaPlaning-Windows.zip.
-2. Extraia todo o conteúdo para uma pasta.
-3. Execute o arquivo EnguiaPlaning.exe.
-
-Não é necessária a instalação prévia do Python.
-
-## Geração do executável
-
-O executável é gerado mediante o empacotamento do código
-Python, das dependências e dos recursos auxiliares,
-utilizando o PyInstaller.
-
-Para gerar uma nova versão no Windows, execute:
-
-gerar_executavel.bat
-
-Os arquivos serão disponibilizados no diretório:
-
-dist/EnguiaPlaning/
+Em trabalhos acadêmicos, cite também o TCC correspondente e as publicações dos modelos matemáticos utilizados. A disponibilização pública do código-fonte não implica, por si só, autorização irrestrita de reutilização; observe os termos da licença, caso definida pelo titular dos direitos.
